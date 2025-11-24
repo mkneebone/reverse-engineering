@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .popup {
+        display: none;
+        width: 200px;
+        height: 200px;
+        background: lightgray;
+      }
+
+      #btn1-info.active,
+      #btn2-info.active {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="popup" id="btn1-info"></div>
+    <button data-sound="honk" id="btn1">Honk!</button>
+
+    <div class="popup" id="btn2-info"></div>
+    <button data-sound="zap" id="btn2">Zap!</button>
+
+    <script>
+      const sounds = {
+        honk: new Audio("sound.mp3"),
+        zap: new Audio("banger.mp3"),
+      };
+
+      document.addEventListener("click", (e) => {
+        const key = e.target.dataset.sound;
+        if (!key) return;
+
+        const snd = sounds[key];
+        snd.currentTime = 0;
+        snd.play();
+      });
+    </script>
+  </body>
+</html>
